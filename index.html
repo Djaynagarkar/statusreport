@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API RB Tickets Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">API RB Ticket Dashboard</p>
+          <h1>Sort tickets by month, label, and status in one live view.</h1>
+          <p class="lede">
+            Explore trends from <strong>API RB 60 days resuts.xlsx</strong> with month cards,
+            label summaries, status mix, and a searchable ticket table.
+          </p>
+        </div>
+
+        <div class="hero-panels">
+          <section class="hero-card hero-card-strong">
+            <p class="eyebrow">Tickets</p>
+            <strong id="hero-total">0</strong>
+            <span id="hero-subtitle">Loaded from the Excel export</span>
+          </section>
+          <section class="hero-card">
+            <p class="eyebrow">Current Slice</p>
+            <strong id="hero-focus">0</strong>
+            <span id="hero-focus-label">Matching the selected month and label</span>
+          </section>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Filters</p>
+                <h2>Refine the ticket view</h2>
+              </div>
+              <button id="reset-filters" type="button" class="ghost-button">Reset</button>
+            </div>
+
+            <label class="field">
+              <span>Search</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Issue key, reporter, assignee, label"
+              />
+            </label>
+
+            <label class="field">
+              <span>Month</span>
+              <select id="month-filter"></select>
+            </label>
+
+            <label class="field">
+              <span>Label</span>
+              <select id="label-filter"></select>
+            </label>
+
+            <label class="field">
+              <span>Status</span>
+              <select id="status-filter"></select>
+            </label>
+
+            <label class="field">
+              <span>Assignee</span>
+              <select id="assignee-filter"></select>
+            </label>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Month Cards</p>
+                <h2>Created and resolved</h2>
+              </div>
+            </div>
+            <div id="month-cards" class="month-cards"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Labels</p>
+                <h2>Top label groups</h2>
+              </div>
+            </div>
+            <div id="label-list" class="stack-list"></div>
+          </section>
+        </aside>
+
+        <section class="content">
+          <section id="stats-grid" class="stats-grid"></section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Monthly Trend</p>
+                <h2>Tickets by month</h2>
+              </div>
+            </div>
+            <div id="trend-chart" class="trend-chart"></div>
+          </section>
+
+          <section class="panel dual-panel">
+            <div>
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Status Mix</p>
+                  <h2>Current filtered status split</h2>
+                </div>
+              </div>
+              <div id="status-bars" class="status-bars"></div>
+            </div>
+
+            <div>
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Label Graph</p>
+                  <h2>Most common labels</h2>
+                </div>
+              </div>
+              <div id="label-chart" class="status-bars"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Ticket Inventory</p>
+                <h2>Monthly ticket explorer</h2>
+              </div>
+              <span id="results-count" class="muted"></span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Issue</th>
+                    <th>Status</th>
+                    <th>Assignee</th>
+                    <th>Created</th>
+                    <th>Resolved</th>
+                    <th>Labels</th>
+                  </tr>
+                </thead>
+                <tbody id="issue-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <aside class="detail-rail">
+          <section class="panel detail-panel">
+            <div id="detail-empty" class="detail-empty">
+              <p class="eyebrow">Inspector</p>
+              <h2>Select a ticket</h2>
+              <p class="muted">Details, labels, and timeline data will appear here.</p>
+            </div>
+
+            <div id="detail-content" class="detail-content hidden"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./monthly-issues-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
